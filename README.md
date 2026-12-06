@@ -10,16 +10,24 @@ peeking out, while a little blue butterfly hovers by her nose. Big green
 eyes, whiskers, blush cheeks, warm peach light — a cat portrait made for
 cuteness first, charm second.
 
-No photo was used: every shape, stripe and whisker is drawn by `main.py`
-with Pillow. The output is fully deterministic — run it twice and you get
-the same picture, byte for byte.
+No photo was used: every shape, stripe and whisker is drawn entirely in
+code by `render.py` with Pillow. `main.py` is stdlib-only — it delivers
+the pre-rendered `entry.png` to the output directory and verifies it
+against the contest gates. The output is fully deterministic — run it
+twice and you get the same picture, byte for byte.
 
 ## How to run
 
-Requires Python 3 and Pillow (`pip install pillow`).
+Render the picture (requires Python 3 and Pillow, `pip install pillow`):
 
 ```sh
-python3 main.py        # writes /output/entry.png (1024x1024 PNG)
+python3 render.py        # writes entry.png (1024x1024 PNG) in the repo root
+```
+
+Deliver it (stdlib-only, no dependencies):
+
+```sh
+python3 main.py          # copies entry.png to /output/entry.png
 ```
 
 The image is a 1024×1024 PNG, well under the 1 MiB gate limit.
